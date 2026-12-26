@@ -89,7 +89,7 @@ The apex uses an A record because it also carries the mail (MX, SPF) records. Th
 
 ## The contact form
 
-The site has no backend. Provide an HTTPS endpoint that accepts `POST` with a JSON body (`name, company, email, phone, topic, size, message, consent, page, lang`) and returns 2xx, then set the repository variable `NEXT_PUBLIC_FORM_ENDPOINT=https://...` and re-run the deploy workflow (locally: `.env.production` and rebuild). Without it, the form opens the visitor's mail program pre-filled to hello@tonyai.io. Drop any submission where the honeypot field `website` is filled.
+The site has no backend. Provide an HTTPS endpoint that accepts `POST` with a JSON body (`name, company, email, phone, topic, size, message, consent, page, lang`) and returns 2xx, then set the repository variable `NEXT_PUBLIC_FORM_ENDPOINT=https://...` and re-run the deploy workflow (locally: `.env.production` and rebuild). The demo form sends no `phone` or `message`, and `size` is empty when nothing is chosen. Without an endpoint, the form opens the visitor's mail program pre-filled to hello@tonyai.io and tells them the message still has to be sent; the thank-you page appears only after an endpoint confirms the request. Drop any submission where the honeypot field `website` is filled.
 
 ## Editing content
 

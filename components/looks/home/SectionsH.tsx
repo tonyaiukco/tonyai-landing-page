@@ -92,7 +92,11 @@ export function ComplianceH() {
         <div id="denetim-izi" tabIndex={-1}><AuditLens /></div>
         </div></div>
       <div className="h-wrap h-band trace-two trace-reference">
-          <div><h3>Standartlar</h3>{c.standards.map(s => <div className="trace-standard" key={s.name}><h4>{s.name}</h4><p>{s.body}</p></div>)}</div>
+          <div>
+            <h3>Standartlar</h3>
+            <div className="trace-standards-wide">{c.standards.map(s => <div className="trace-standard" key={s.name}><h4>{s.name}</h4><p>{s.body}</p></div>)}</div>
+            <div className="trace-standards-narrow">{c.standards.map(s => <details key={s.name}><summary>{s.name}<span className="trace-standard-role">{s.role}</span></summary><p>{s.body}</p></details>)}</div>
+          </div>
           <div><h3>{copy.faq.eyebrow}</h3>{copy.faq.items.map((q, i) => <details key={q.q} open={i === 0}><summary>{q.q}</summary><p>{q.a}</p></details>)}</div>
       </div>
     </section>

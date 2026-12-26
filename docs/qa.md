@@ -118,3 +118,14 @@ Routes checked: `/` at 390 / 820 / 1440 with reduced motion, section by section;
 
 **Open:** the owner's check of the hero on their own phone.
 
+## Pass 12 — 2026-12-25 (form honesty and mobile use)
+
+Routes checked: `/`, `/demo/`, `/bize-ulasin/`, `/sirket/`, `/kaynaklar/` at 360 / 390 / 820 / 1440 px. One `h1`, no horizontal scroll, no page errors, no control under 44 px high in the header, or standing alone in the main content.
+
+**Fixed:** with no `NEXT_PUBLIC_FORM_ENDPOINT` set, the demo and contact forms opened a mail draft and then said the request had arrived. They now say the e-mail still has to be sent, keep what was typed and offer the draft again. The thank-you page follows only a 2xx answer from the endpoint.
+
+**Changed:** the demo form asks four fields (name, company, work e-mail, number of companies) and the "yakında" video frame is gone, so on a 390 px phone the form starts at 476 px instead of 733. The bar under 1100 px carries a "Demo" button. Source lines are 14 px and nothing on the homepage is under 13 px. Under 900 px each standard folds to its name and role.
+
+**Checked:** lint and build pass; with a mocked endpoint, 200 leads to the thank-you page and 500 shows the error. All contrast pairs pass. Lighthouse mobile on the static build: `/` and `/demo/` 100 in performance, accessibility, best practices and SEO.
+
+**Open:** the form endpoint itself; the same false confirmation in `RegisterForm`, unreachable while nginx redirects `/kayit/` to the app; the bracketed placeholders in `/kvkk/`; three real product screens. The colour audit still flags `#000000` fills in the `/sirket/` and `/kaynaklar/` artwork; production has them too and this pass did not touch those drawings.

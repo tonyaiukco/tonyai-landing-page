@@ -33,6 +33,7 @@ export function NavH() {
           <a href={copy.nav.register.href}>{copy.nav.register.label}</a>
           <Link href={copy.nav.cta.href} className="h-btn h-btn-sm">{copy.nav.cta.label}<Arrow /></Link>
         </div>
+        <Link href={copy.nav.cta.href} className="h-btn h-btn-sm h-nav-cta" aria-label={copy.nav.cta.label}>{copy.nav.cta.short}<Arrow /></Link>
         <button type="button" className="h-nav-burger" aria-expanded={open} aria-controls="h-mobil-menu" aria-label={open ? copy.nav.menuClose : copy.nav.menuOpen} onClick={() => setOpen((v) => !v)}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             {open ? (<><path d="M6 6l12 12" /><path d="M18 6L6 18" /></>) : (<><path d="M3 8h18" /><path d="M3 16h18" /></>)}
