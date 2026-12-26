@@ -33,6 +33,10 @@
 .look-h .contact-demo > p:not(.h-eyebrow) { margin-block: 1rem 1.75rem; color: var(--h-on-teal-2); }
 .contact-demo li { display: grid; grid-template-columns: 2ch 1fr; gap: 1rem; border-top: 1px solid var(--h-rule); padding-block: .85rem; }
 .contact-demo li span { color: var(--h-mint-text); font: 500 .85rem/1.9 var(--font-plex-mono), monospace; }
+/* The form follows the heading closely, so its first fields show without scrolling. */
+.look-h .demo-page .h-intro { padding-block: var(--h-opening-space) 0; background: linear-gradient(var(--h-white) 30%, var(--h-mist)); }
+.look-h .demo-page .h-intro .h-h1 { max-width: none; }
+.look-h .demo-page .h-intro .h-lead { max-width: 46rem; }
 .demo-layout { align-items: stretch; }
 .demo-steps p { grid-column: 2; color: var(--h-on-teal-2); }
 .demo-steps li { row-gap: .4rem; }

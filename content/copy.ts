@@ -71,7 +71,7 @@ export const copy = {
     ],
     login: { label: "Giriş yap", href: "https://app.tonyai.io" },
     register: { label: "Kayıt ol", href: "https://app.tonyai.io/register" },
-    cta: { label: "Demo talep edin", href: "/demo/" },
+    cta: { label: "Demo talep edin", short: "Demo", href: "/demo/" },
     langSwitch: { current: "TR", other: "EN", soon: "İngilizce sürüm yakında" },
     menuOpen: "Menüyü aç",
     menuClose: "Menüyü kapat",
@@ -378,6 +378,12 @@ export const contactPage = {
     sending: "Gönderiliyor…",
     privacy: "Bilgileriniz yalnızca size dönüş yapmak için kullanılır.",
     success: { title: "Teşekkürler, mesajınız ulaştı.", body: "En kısa sürede e-postayla döneceğiz." },
+    /* Shown when no form endpoint is set: the visitor still has to press send in their own mail program. */
+    draft: {
+      title: "Son bir adım kaldı.",
+      body: "Mesajınız e-posta programınızda hazır; oradan gönderdiğinizde bize ulaşır. Program açılmadıysa hello@tonyai.io adresine yazabilirsiniz.",
+      reopen: "E-postayı yeniden aç",
+    },
     error: { title: "Mesaj gönderilemedi.", body: "Lütfen tekrar deneyin veya doğrudan hello@tonyai.io adresine yazın." },
     required: "Bu alan zorunlu.",
     invalidEmail: "Geçerli bir e-posta adresi yazın.",

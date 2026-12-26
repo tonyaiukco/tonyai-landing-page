@@ -15,17 +15,17 @@
 .trace-desktop-chart .h-sum-parts { padding-top: 1.1rem; background: none; }
 .trace-desktop-chart .h-sum-box { max-width: 3.5rem; }
 .city-ledger .h-sum-parts li { position: relative; }
-.city-ledger .h-sum-parts li > span:nth-child(3) { font: 500 .75rem/1.5 var(--trace-mono); }
+.city-ledger .h-sum-parts li > span:nth-child(3) { font: 500 .8125rem/1.5 var(--trace-mono); }
 .city-ledger .h-sum-parts .h-sum-box i { position: relative; }
 .city-ledger .h-sum-parts li:first-child i::after { content: '↗'; position: absolute; top: 12%; right: 15%; color: white; }
 .trace-bar-link { position: absolute; inset: 0; }
 .trace-home .city-total { padding-top: .5rem; }
 .trace-home .city-total .h-sum-note { margin-top: .5rem; }
-.trace-mobile-chart { display: none; }
+.trace-mobile-chart, .trace-standards-narrow { display: none; }
 .trace-home .trace-lead { font-size: clamp(1rem,1.45vw,1.3rem); line-height: 1.5; max-width: 44ch; margin-top: 1.2rem; }
 .trace-home .trace-ledger-head {
   display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between;
-  padding-block: .75rem; color: var(--h-teal); font: 500 .72rem/1.6 var(--trace-mono);
+  padding-block: .75rem; color: var(--h-teal); font: 500 .8125rem/1.6 var(--trace-mono);
 }
 /* Expansion grows downwards; the heading, total and toggle keep their positions. */
 .trace-home .city-opening .h-hero-grid,
@@ -38,10 +38,10 @@
 .trace-record[open] .trace-chevron { transform: rotate(225deg); margin-bottom: -.25rem; }
 .trace-home .trace-invoice { padding: .3rem 0 .55rem 1rem; margin: 0 0 .85rem .3rem; border-left: 2px solid var(--h-mist-rule); }
 .trace-invoice header h2 { font-size: 1.125rem; line-height: 1.4; font-weight: 650; }
-.trace-invoice header p, .trace-invoice dd small { color: var(--h-grey); font-size: .8rem; }
+.trace-invoice header p, .trace-invoice dd small { color: var(--h-grey); font-size: .875rem; }
 .trace-invoice dl { margin-top: .6rem; }
 .trace-invoice dl > div { display: grid; grid-template-columns: minmax(6rem, .48fr) minmax(0,1fr); gap: .65rem; border-top: 1px solid var(--h-mist-2); padding: .65rem 0; }
-.trace-invoice dt, .trace-paper-foot, .trace-scale-record p { font: 500 .76rem/1.6 var(--trace-mono); }
+.trace-invoice dt, .trace-paper-foot, .trace-scale-record p { font: 500 .8125rem/1.6 var(--trace-mono); }
 .trace-invoice dt { color: var(--h-teal); }
 .trace-invoice dd .h-src { gap: .15rem; }
 .trace-invoice dd .h-src-v { font-size: 1.05rem; font-weight: 650; }
@@ -91,13 +91,13 @@
 .trace-reference details p { padding: .35rem 0 1rem; }
 .trace-home .scope-breakdown { margin: 1.8rem 0 0; border-top: 1px solid var(--h-mist-rule); padding-top: .65rem; }
 .scope-breakdown figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; font-weight: 600; }
-.scope-breakdown figcaption span, .scope-breakdown dt { font: 500 .73rem/1.4 var(--trace-mono); }
+.scope-breakdown figcaption span, .scope-breakdown dt { font: 500 .8125rem/1.4 var(--trace-mono); }
 .scope-strip { display: flex; gap: 3px; margin-block: .8rem; }
 .scope-strip i { height: 1.35rem; border-radius: .35rem; background: var(--h-teal); }
 .scope-strip i:nth-child(2) { background: var(--h-mint); }
 .scope-strip i:last-child { background: var(--h-mint-text); }
 .scope-breakdown dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
-.scope-breakdown dd { margin-top: .3rem; font-size: .84rem; line-height: 1.45; }
+.scope-breakdown dd { margin-top: .3rem; font-size: .875rem; line-height: 1.45; }
 .scope-breakdown dd strong { display: block; margin-bottom: .22rem; color: var(--h-teal); font-size: 1.5rem; letter-spacing: -.045em; }
 .trace-home .trace-choices label { gap: .4rem; }
 .trace-home .trace-scale > .trace-two { padding-bottom: clamp(2.6rem,5vw,4.5rem); }
@@ -110,10 +110,15 @@
   .trace-home .city-ledger .h-plot-caption { padding-block: .55rem 0; }
   .trace-mobile-chart { display: block; border-top: 1px solid var(--h-mist-rule); }
   .trace-mobile-chart summary { padding-block: .65rem; font-size: .85rem; }
-  .trace-home .trace-choices label { padding-inline: .65rem; }
+  .trace-home .trace-choices label { padding-inline: .65rem; white-space: nowrap; }
+  .trace-standards-wide { display: none; }
+  .trace-standards-narrow { display: block; }
 }
+@media (max-width: 479px) { .trace-home .trace-choices .h-ico { display: none; } }
 
 
+/* Phones: each standard folds to its name and role, like the questions below it. */
+.trace-standard-role { display: block; color: var(--h-grey); font-size: .875rem; font-weight: 400; }
 .trace-home .trace-standard { border-top: 1px solid var(--h-mint-text); padding-block: .85rem; }
 .trace-standard h4 { margin: 0 0 .3rem; font-size: 1.12rem; font-weight: 650; }
 .trace-standard p { color: var(--h-body); }

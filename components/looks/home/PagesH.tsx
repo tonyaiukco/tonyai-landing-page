@@ -1,27 +1,23 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { CompanyArtwork } from "./CompanyArtwork";
 import { ResourcesArtwork } from "./ResourcesArtwork";
-import { companyPage, contactPage, copy, legalPages, notFoundPage, resourcesPage } from "@/content/copy";
+import { companyPage, contactPage, legalPages, notFoundPage, resourcesPage } from "@/content/copy";
 import { ContactForm } from "@/components/ContactForm";
 import { RegisterForm } from "@/components/RegisterForm";
 import { ContactArtwork } from "./ContactArtwork";
-import { Arrow, Glyph, Play, Skyline } from "./Illustrations";
+import { Arrow, Glyph, Skyline } from "./Illustrations";
 import { FinalCtaH } from "./SectionsH";
 import { Title, here } from "./parts";
 
 /** The site's inner pages in the homepage look (look D's, plus the pages D links out to: Demo, Kayıt, thank-you, legal, 404). */
 
-function IntroH({ id, eyebrow, title, at = Math.ceil(title.split(" ").length / 2), lead, children }: { id: string; eyebrow: string; title: string; at?: number; lead?: string; children?: ReactNode }) {
+function IntroH({ id, eyebrow, title, at = Math.ceil(title.split(" ").length / 2), lead }: { id: string; eyebrow: string; title: string; at?: number; lead?: string }) {
   return (
     <section className="h-intro" aria-labelledby={id}>
-      <div className={children ? "h-wrap h-demo-opening" : "h-wrap"}>
-        <div>
-          <p className="h-eyebrow">{eyebrow}</p>
-          <Title as="h1" id={id} className="h-h1" text={title} at={at} />
-          {lead && <p className="h-lead">{lead}</p>}
-        </div>
-        {children}
+      <div className="h-wrap">
+        <p className="h-eyebrow">{eyebrow}</p>
+        <Title as="h1" id={id} className="h-h1" text={title} at={at} />
+        {lead && <p className="h-lead">{lead}</p>}
       </div>
     </section>
   );
@@ -217,16 +213,8 @@ export function FormPageH({ id, page, form }: { id: string; page: Points; form: 
     </ol>
   );
   return (
-    <>
-      <IntroH id={id} eyebrow={page.eyebrow} title={page.title} lead={page.lead}>
-        {form === "demo" && (
-          <figure className="h-demo-poster">
-            <Skyline />
-            <span className="h-demo-play" aria-hidden="true"><Play size={22} /></span>
-            <figcaption>{copy.demoSection.videoLabel}</figcaption>
-          </figure>
-        )}
-      </IntroH>
+    <div className={form === "demo" ? "demo-page" : undefined}>
+      <IntroH id={id} eyebrow={page.eyebrow} title={page.title} lead={page.lead} />
       {form === "demo" ? (
         <section className="h-mist contact-body" aria-labelledby={id}>
           <div className="h-wrap contact-layout demo-layout">
@@ -242,7 +230,7 @@ export function FormPageH({ id, page, form }: { id: string; page: Points; form: 
           <aside className="h-panel h-teal" aria-label={page.eyebrow}>{points}</aside>
         </section>
       )}
-    </>
+    </div>
   );
 }
 
